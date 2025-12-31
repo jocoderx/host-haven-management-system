@@ -11,11 +11,11 @@ urlpatterns = [
     path('customers/edit/<int:pk>/', views.customer_edit, name='customer_edit'),
     path('customers/delete/<int:pk>/', views.customer_delete, name='customer_delete'),
 
-    # Products
-    path('products/', views.product_list, name='product_list'),
-    path('products/add/', views.product_add, name='product_add'),
-    path('products/edit/<int:pk>/', views.product_edit, name='product_edit'),
-    path('products/delete/<int:pk>/', views.product_delete, name='product_delete'),
+    # Rooms
+    path('rooms/', views.room_list, name='room_list'),
+    path('rooms/add/', views.room_add, name='room_add'),
+    path('rooms/edit/<int:pk>/', views.room_edit, name='room_edit'),
+    path('rooms/delete/<int:pk>/', views.room_delete, name='room_delete'),
 
     # Invoices
     path('invoices/', views.invoice_list, name='invoice_list'),

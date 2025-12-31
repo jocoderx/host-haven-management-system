@@ -4,18 +4,53 @@
 <h4>Invoice #{{ invoice.invoice_number }}</h4>
 <p><strong>Customer:</strong> {{ invoice.customer.name }}<br>
 <strong>Date:</strong> {{ invoice.date|date:"Y-m-d" }}<br>
+<strong>Room:</strong> {{ invoice.room_no }}<br>
+<strong>Check-in:</strong> {{ invoice.check_in_time|date:"Y-m-d H:i" }}<br>
+<strong>Check-out:</strong> {{ invoice.check_out_time|date:"Y-m-d H:i" }}<br>
+<strong>Total members:</strong> {{ invoice.total_members }}<br>
 <strong>Total:</strong> ₹{{ invoice.total_amount }}<br>
 <strong>Status:</strong> {% if invoice.paid %}<span class="badge bg-success">Paid</span>{% else %}<span class="badge bg-danger">Unpaid</span>{% endif %}</p>
 
 <h5>Items</h5>
 <table class="table table-bordered">
-  <thead class="table-dark"><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+  <thead class="table-dark"><tr><th>Room / Description</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
   <tbody>
   {% for i in items %}
-    <tr><td>{{ i.product.name }}</td><td>{{ i.quantity }}</td><td>₹{{ i.unit_price }}</td><td>₹{{ i.total }}</td></tr>
+    <tr><td>{% if i.room %}{{ i.room.room_number }} ({{ i.room.get_room_type_display }}){% else %}{{ i.description }}{% endif %}</td><td>{{ i.quantity }}</td><td>₹{{ i.unit_price }}</td><td>₹{{ i.total }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
+
+<h5 class="mt-4">Guest Members</h5>
+{% if members %}
+  <div class="list-group mb-3">
+  {% for m in members %}
+    <div class="list-group-item">
+      <h6>{{ m.full_name }}</h6>
+      <p><strong>Address:</strong> {{ m.address }}<br>
+      <strong>Aadhaar No:</strong> {{ m.aadhaar_no }}<br>
+      <strong>Contact:</strong> {{ m.contact_number }}</p>
+      {% if m.aadhaar_copy %}
+        <p><a href="{{ m.aadhaar_copy.url }}" target="_blank">Download Aadhaar Copy</a></p>
+      {% endif %}
+      <div class="row">
+        <div class="col-md-6">
+          {% if m.signature_checkin %}
+            <p><strong>Check-in Signature</strong><br><img src="{{ m.signature_checkin.url }}" alt="checkin" style="max-height:120px;"></p>
+          {% endif %}
+        </div>
+        <div class="col-md-6">
+          {% if m.signature_checkout %}
+            <p><strong>Check-out Signature</strong><br><img src="{{ m.signature_checkout.url }}" alt="checkout" style="max-height:120px;"></p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">No guest members listed for this invoice.</p>
+{% endif %}
 
 <h5 class="mt-4">Payments</h5>
 <table class="table table-sm table-striped">

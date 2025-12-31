@@ -18,23 +18,50 @@
         <p><strong>Date:</strong> {{ invoice.date|date:"Y-m-d" }}</p>
     </div>
 
-    <h4>Customer Information</h4>
+    <h4>Customer & Booking</h4>
     <p>
         <strong>{{ invoice.customer.name }}</strong><br>
         {{ invoice.customer.email }}<br>
         {{ invoice.customer.phone }}<br>
         {{ invoice.customer.address }}
     </p>
+    <p>
+        <strong>Room:</strong> {{ invoice.room_no }}<br>
+        <strong>Check-in:</strong> {{ invoice.check_in_time|date:"Y-m-d H:i" }}<br>
+        <strong>Check-out:</strong> {{ invoice.check_out_time|date:"Y-m-d H:i" }}<br>
+        <strong>Total members:</strong> {{ invoice.total_members }}
+    </p>
+
+    <h4>Guest Members</h4>
+    {% if members %}
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Aadhaar No</th><th>Contact</th><th>Address</th></tr>
+      </thead>
+      <tbody>
+        {% for m in members %}
+        <tr>
+          <td>{{ m.full_name }}</td>
+          <td>{{ m.aadhaar_no }}</td>
+          <td>{{ m.contact_number }}</td>
+          <td>{{ m.address|truncatechars:100 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="text-muted">No guest members listed.</p>
+    {% endif %}
 
     <h4>Invoice Items</h4>
     <table>
         <thead>
-            <tr><th>Product</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr>
+            <tr><th>Room / Description</th><th>Quantity</th><th>Unit Price</th><th>Total</th></tr>
         </thead>
         <tbody>
         {% for item in items %}
             <tr>
-                <td>{{ item.product.name }}</td>
+                <td>{% if item.room %}{{ item.room.room_number }} ({{ item.room.get_room_type_display }}){% else %}{{ item.description }}{% endif %}</td>
                 <td>{{ item.quantity }}</td>
                 <td>₹{{ item.unit_price }}</td>
                 <td>₹{{ item.total }}</td>

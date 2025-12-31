@@ -1,16 +1,16 @@
 # 💼 Billing & Inventory Management System
 
-A **full-stack Django-based Billing & Inventory Management System** designed to simplify business operations by automating billing, stock management, and invoice generation.  
-It provides a seamless workflow for managing products, customers, payments, and real-time sales analytics — all in one scalable platform.
+A **full-stack Django-based Billing & Room Management System** designed to simplify guest-house operations by automating billing, room management, and invoice generation.  
+It provides a seamless workflow for managing rooms, customers, payments, and real-time booking analytics — all in one scalable platform.
 
 ## 🏗️ Features
 
 - 🔐 User Authentication — Secure access for admin and staff  
 - 👥 Customer Management — Add, update, and track customer details  
-- 📦 Product Inventory — Manage stock levels, auto-update after billing  
+- �️ Room Management — Manage rooms, occupancy, and pricing  
 - 🧾 Invoice System — Create, view, and print invoices in PDF format  
 - 💰 Payments Module — Record and track cash, UPI, card, or bank payments  
-- 📊 Analytics Dashboard — Visualize sales, revenue, and stock trends  
+- 📊 Analytics Dashboard — Visualize bookings, revenue, and room trends  
 - 🕓 Timezone Safe — Automatically adjusts timestamps to local timezone  
 - ⚙️ Responsive UI — Built with HTML5, CSS3, Bootstrap 5, and JS  
 
@@ -20,8 +20,8 @@ It provides a seamless workflow for managing products, customers, payments, and 
 |-------|-------------|
 | Backend | Django (Python) |
 | Frontend | HTML5, CSS3, Bootstrap 5, JavaScript |
-| Database | MySQL |
-| PDF Generation | WeasyPrint / xhtml2pdf |
+| Database | SQLite (development; configurable to MySQL/Postgres) |
+| PDF Generation | xhtml2pdf |
 | Analytics | Plotly Dash |
 | DevOps | Git, GitHub, GitHub Actions |
 | Tools | VS Code, Postman |
@@ -31,7 +31,7 @@ It provides a seamless workflow for managing products, customers, payments, and 
 ```
 billing_system/
 │
-├── core/                     # Main app: customers, products, invoices, payments
+├── core/                     # Main app: customers, rooms, invoices, payments
 │   ├── models.py             # Database models
 │   ├── views.py              # Business logic and rendering
 │   ├── urls.py               # Routing for core modules
@@ -86,16 +86,16 @@ Then visit 👉 http://127.0.0.1:8000/
 
 ## 🧾 Invoice Logic
 
-- Invoice quantity cannot exceed available stock  
-- Stock automatically decreases upon successful billing  
-- If invoice item is deleted → stock is restored  
-- PDF invoices are auto-generated using WeasyPrint  
+- Invoices represent room bookings and charges
+- Guest members, Aadhaar attachments, and signatures are recorded per invoice
+- PDF invoices are generated using xhtml2pdf and include guest details and signatures
+
 
 ## 📊 Analytics Dashboard
 
 - Sales trends by date & category  
 - Revenue visualization  
-- Top-selling products  
+- Top-booked rooms  
 - Stock movement insights  
 
 ## 🤝 Contributing
