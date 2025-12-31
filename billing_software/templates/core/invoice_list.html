@@ -1,11 +1,16 @@
 {% extends 'core/base.html' %}
 {% block title %}Invoices{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h4>Invoices</h4>
-  <a href="{% url 'invoice_add' %}" class="btn btn-primary">+ New Invoice</a>
-</div>
-<table class="table table-striped">
+<div class="card">
+  <div class="card-header header-row d-flex justify-content-between align-items-center">
+    <h4 class="mb-0">Invoices</h4>
+    <div class="card-actions">
+      <a href="{% url 'invoice_add' %}" class="btn btn-primary">+ New Invoice</a>
+    </div>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0">
   <thead class="table-dark">
     <tr><th>Invoice #</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th><th>Actions</th></tr>
   </thead>
@@ -28,4 +33,7 @@
   {% endfor %}
   </tbody>
 </table>
+    </div>
+  </div>
+</div>
 {% endblock %}
