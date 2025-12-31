@@ -200,23 +200,3 @@ def payment_add(request, invoice_id):
 
     return render(request, 'core/payment_form.html', {'form': form, 'invoice': invoice, 'title': 'Add Payment'})
 
-def download_invoice_pdf(request, pk):
-    invoice = get_object_or_404(Invoice, pk=pk)
-    items = invoice.items.all()
-    payments = Payment.objects.filter(invoice=invoice)
-    total_paid = sum(p.amount_paid for p in payments)
-    balance = invoice.total_amount - total_paid
-
-    context = {
-        'invoice': invoice,
-        'items': items,
-        'payments': payments,
-        'total_paid': total_paid,
-        'balance': balance,
-    }
-
-    pdf = render_to_pdf('core/invoice_pdf.html', context)
-    filename = f"Invoice_{invoice.invoice_number}.pdf"
-    response = HttpResponse(pdf, content_type='application/pdf')
-    response['Content-Disposition'] = f'attachment; filename="{filename}"'
-    return response
