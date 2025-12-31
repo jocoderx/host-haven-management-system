@@ -10,7 +10,7 @@ class CustomerAdmin(admin.ModelAdmin):
 
 @admin.register(Room)
 class RoomAdmin(admin.ModelAdmin):
-    list_display = ('room_number', 'room_type', 'price', 'occupancy')
+    list_display = ('room_number', 'room_type', 'price', 'availability')
     search_fields = ('room_number',)
 
 class InvoiceItemInline(admin.TabularInline):

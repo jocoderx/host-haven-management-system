@@ -11,7 +11,7 @@ class CustomerForm(forms.ModelForm):
 class RoomForm(forms.ModelForm):
     class Meta:
         model = Room
-        fields = ['room_number', 'room_type', 'price', 'occupancy', 'description']
+        fields = ['room_number', 'room_type', 'price', 'availability', 'description']
 
 class InvoiceForm(forms.ModelForm):
     class Meta:

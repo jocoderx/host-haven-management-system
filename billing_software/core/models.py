@@ -23,7 +23,7 @@ class Room(models.Model):
     room_number = models.CharField(max_length=50, unique=True)
     room_type = models.CharField(max_length=20, choices=ROOM_TYPES, default='single')
     price = models.DecimalField(max_digits=10, decimal_places=2)
-    occupancy = models.PositiveIntegerField(default=1)
+    availability = models.BooleanField(default=True)
     description = models.TextField(blank=True, null=True)
     created_at = models.DateTimeField(default=timezone.now)
 

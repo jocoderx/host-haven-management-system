@@ -7,7 +7,7 @@ from .models import Room, Customer, Invoice, InvoiceItem, GuestMember
 class RoomInvoiceTests(TestCase):
     def setUp(self):
         self.room = Room.objects.create(
-            room_number='101', room_type='single', price=Decimal('1000.00'), occupancy=1
+            room_number='101', room_type='single', price=Decimal('1000.00'), availability=True
         )
         self.customer = Customer.objects.create(name='Test Cust', email='test@example.com')
 

@@ -1,0 +1,26 @@
+{% extends 'core/home.html' %}
+{% block content %}
+<div class="container mt-4">
+  <h3>Rooms</h3>
+  <a href="{% url 'room_add' %}" class="btn btn-primary mb-3">Add Room</a>
+  <table class="table table-striped">
+    <thead><tr><th>Room No</th><th>Type</th><th>Price</th><th>Availability</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for r in rooms %}
+      <tr>
+        <td>{{ r.room_number }}</td>
+        <td>{{ r.get_room_type_display }}</td>
+        <td>₹{{ r.price }}</td>
+        <td>{% if r.availability %}<span class="badge bg-success">Available</span>{% else %}<span class="badge bg-danger">Unavailable</span>{% endif %}</td>
+        <td>
+          <a href="{% url 'room_edit' r.pk %}" class="btn btn-sm btn-warning">Edit</a>
+          <a href="{% url 'room_delete' r.pk %}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">No rooms yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
