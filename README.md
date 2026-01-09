@@ -50,7 +50,7 @@ billing_system/
 
 ### 1️⃣ Clone Repository
 ```bash
-git clone https://github.com/sk-sanju/billing-system.git
+git clone https://github.com/jocoderx/host-haven-management-system.git
 cd billing-system
 ```
 
