@@ -1,0 +1,30 @@
+{% extends 'core/base.html' %}
+{% block title %}Service Requests{% endblock %}
+{% block content %}
+<h4>Service Requests</h4>
+<div class="mb-3">
+  <a href="?status=open" class="btn btn-sm btn-outline-primary">Open</a>
+  <a href="?status=in_progress" class="btn btn-sm btn-outline-secondary">In Progress</a>
+  <a href="?status=completed" class="btn btn-sm btn-outline-success">Completed</a>
+  <a href="?status=cancelled" class="btn btn-sm btn-outline-danger">Cancelled</a>
+</div>
+{% if requests %}
+  <div class="list-group">
+    {% for r in requests %}
+      <div class="list-group-item d-flex justify-content-between align-items-start">
+        <div>
+          <strong>#{{ r.id }}</strong> <small class="text-muted">({{ r.created_at|date:"Y-m-d H:i" }})</small>
+          <div>{{ r.description|truncatechars:120 }}</div>
+          <div class="small text-muted">Room: {{ r.room_no }} | Guest: {{ r.guest_name }} | Invoice: {% if r.invoice %}#{{ r.invoice.invoice_number }}{% else %}N/A{% endif %}</div>
+        </div>
+        <div class="text-end">
+          <div class="mb-2"><span class="badge bg-info">{{ r.get_status_display }}</span></div>
+          <a href="{% url 'admin:core_servicerequest_change' r.id %}" class="btn btn-sm btn-outline-secondary">Manage</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-muted">No service requests found.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block title %}Order Received{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body text-center">
+    <h4 class="mb-2">Thank you!</h4>
+    <p class="mb-1">Your order #{{ order.id }} has been placed and will be prepared shortly.</p>
+    <p class="mb-1">If you need help, contact reception.</p>
+    <a href="{% url 'food_menu' %}" class="btn btn-outline-primary mt-3">Back to Menu</a>
+  </div>
+</div>
+{% endblock %}

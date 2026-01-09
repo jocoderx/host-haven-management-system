@@ -3,24 +3,49 @@
 {% block content %}
 <h3 class="mb-4">Dashboard Overview</h3>
 <div class="row g-3">
-  <div class="col-md-3">
-    <div class="card text-center bg-primary text-white p-3">
-      <h4>{{ total_customers }}</h4><p>Customers</p>
-    </div>
+  <div class="col-sm-6 col-md-3">
+    <a href="{% url 'customer_list' %}" class="text-decoration-none">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <i class="bi bi-people-fill fs-2 text-primary"></i>
+          <h4 class="mt-2">{{ total_customers }}</h4>
+          <p class="mb-0 text-muted">Customers</p>
+        </div>
+      </div>
+    </a>
   </div>
-  <div class="col-md-3">
-    <div class="card text-center bg-success text-white p-3">
-      <h4>{{ total_rooms }}</h4><p>Rooms</p>
-    </div>
+
+  <div class="col-sm-6 col-md-3">
+    <a href="{% url 'room_list' %}" class="text-decoration-none">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <i class="bi bi-house-fill fs-2 text-success"></i>
+          <h4 class="mt-2">{{ total_rooms }}</h4>
+          <p class="mb-0 text-muted">Rooms</p>
+        </div>
+      </div>
+    </a>
   </div>
-  <div class="col-md-3">
-    <div class="card text-center bg-warning text-white p-3">
-      <h4>{{ total_invoices }}</h4><p>Invoices</p>
-    </div>
+
+  <div class="col-sm-6 col-md-3">
+    <a href="{% url 'invoice_list' %}" class="text-decoration-none">
+      <div class="card text-center shadow-sm h-100">
+        <div class="card-body">
+          <i class="bi bi-receipt fs-2 text-warning"></i>
+          <h4 class="mt-2">{{ total_invoices }}</h4>
+          <p class="mb-0 text-muted">Invoices</p>
+        </div>
+      </div>
+    </a>
   </div>
-  <div class="col-md-3">
-    <div class="card text-center bg-danger text-white p-3">
-      <h4>₹{{ total_revenue }}</h4><p>Total Revenue</p>
+
+  <div class="col-sm-6 col-md-3">
+    <div class="card text-center shadow-sm h-100">
+      <div class="card-body">
+        <i class="bi bi-currency-rupee fs-2 text-danger"></i>
+        <h4 class="mt-2">₹{{ total_revenue }}</h4>
+        <p class="mb-0 text-muted">Total Revenue</p>
+      </div>
     </div>
   </div>
 </div>

@@ -3,17 +3,37 @@
 {% block content %}
 <h4>Create Invoice</h4>
 <form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {% if invoice_form.non_field_errors %}
+    <div class="alert alert-danger">{{ invoice_form.non_field_errors }}</div>
+  {% endif %}
   <div class="card p-3 mb-3">{{ invoice_form.as_p }}</div>
+
   <h5>Invoice Items</h5>
+  {% if formset.non_form_errors %}
+    <div class="alert alert-danger">{{ formset.non_form_errors }}</div>
+  {% endif %}
   {{ formset.management_form }}
   {% for form in formset %}
-    <div class="border p-3 mb-2 rounded bg-light">{{ form.as_p }}</div>
+    <div class="border p-3 mb-2 rounded bg-light">
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {{ form.as_p }}
+    </div>
   {% endfor %}
 
   <h5 class="mt-3">Guest Members</h5>
+  {% if guest_formset.non_form_errors %}
+    <div class="alert alert-danger">{{ guest_formset.non_form_errors }}</div>
+  {% endif %}
   {{ guest_formset.management_form }}
   {% for form in guest_formset %}
-    <div class="border p-3 mb-2 rounded bg-light">{{ form.as_p }}</div>
+    <div class="border p-3 mb-2 rounded bg-light">
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {{ form.as_p }}
+    </div>
   {% endfor %}
 
   <button class="btn btn-success">Save Invoice</button>

@@ -1,0 +1,49 @@
+{% extends 'core/base.html' %}
+{% block title %}Welcome to GuestHouse Billing{% endblock %}
+{% block content %}
+<section class="py-5 text-center bg-light">
+  <div class="container">
+    <h1 class="display-5 fw-bold">GuestHouse Billing & Management</h1>
+    <p class="lead text-muted">A simple, elegant billing and guest management system built for small guest houses and boutique hotels. Manage rooms, invoices, guest check-ins, and food orders — all in one place.</p>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a class="btn btn-primary btn-lg" href="{% url 'public_food_order' %}"><i class="bi bi-gear me-2"></i>Guest Service Request</a>
+      <a class="btn btn-outline-secondary btn-lg" href="{% url 'food_menu' %}"><i class="bi bi-card-list me-2"></i>View Menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Easy Invoicing</h5>
+            <p class="card-text text-muted">Create and manage invoices quickly, track payments and download PDFs instantly.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Room Management</h5>
+            <p class="card-text text-muted">Maintain room inventory, availability and pricing with an intuitive UI.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Food Ordering</h5>
+            <p class="card-text text-muted">Guests can order from the menu and staff receive notifications instantly on the dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-4 mt-4 text-center small text-muted">
+  <div class="container">© {{ now|date:"Y" }} GuestHouse Billing • Built with Bootstrap 5</div>
+</footer>
+{% endblock %}

@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Invoice</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="/static/css/custom.css" rel="stylesheet">
+    <link href="/static/css/print.css" rel="stylesheet" media="print">
+    
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid px-3">
+    <a class="navbar-brand fw-bold" href="/"><i class="bi bi-wallet2 me-2"></i>Billing</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        
+        
+          <li class="nav-item"><a class="nav-link" href="/invoices/">Invoices</a></li>
+          <li class="nav-item"><a class="nav-link" href="/customers/">Customers</a></li>
+          <li class="nav-item"><a class="nav-link" href="/rooms/">Rooms</a></li>
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="/food/orders/pending/">
+              <i class="bi bi-bell"></i>
+              
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">1</span>
+              
+            </a>
+          </li>
+
+          
+
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="/service/requests/">
+              <i class="bi bi-gear"></i>
+              
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark">2</span>
+              
+            </a>
+          </li>
+        
+
+        
+        <li class="nav-item"><a class="nav-link" href="/food/menu/"><i class="bi bi-basket3-fill me-1"></i>Menu</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+    
+      <div class="mt-2">
+        
+          <div class="alert alert-error alert-dismissible fade show" role="alert">
+            Please fix the errors below and try again.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        
+      </div>
+    
+    
+<h4>Create Invoice</h4>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrfmiddlewaretoken" value="CwicxGl4Vp6QkJ0t12GcAZZ04tAzVnjjLXEnbIoiz1N1ZssAZ6s7YqLjAIwXToUs">
+  
+  <div class="card p-3 mb-3"><p>
+    <label for="id_customer">Customer:</label>
+    <select name="customer" required id="id_customer">
+  <option value="">---------</option>
+
+  <option value="1">Joji Victor</option>
+
+  <option value="2">John Victor</option>
+
+  <option value="3">George Mathews</option>
+
+  <option value="4">Mark . A</option>
+
+  <option value="5">Alice</option>
+
+  <option value="6">Alice</option>
+
+  <option value="7">Bob</option>
+
+  <option value="8">TestUser</option>
+
+  <option value="9">SubmitTest</option>
+
+  <option value="10">SubmitTest</option>
+
+  <option value="11">SubmitTest</option>
+
+  <option value="12" selected>SubmitTest</option>
+
+</select>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_room_no">Room no:</label>
+    <input type="text" name="room_no" value="987" maxlength="20" id="id_room_no">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_total_members">Total members:</label>
+    <input type="number" name="total_members" value="1" min="0" required id="id_total_members">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_check_in_time">Check in time:</label>
+    <input type="text" name="check_in_time" id="id_check_in_time">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_check_out_time">Check out time:</label>
+    <input type="text" name="check_out_time" id="id_check_out_time">
+    
+    
+      
+    
+  </p></div>
+
+  <h5>Invoice Items</h5>
+  
+  <input type="hidden" name="items-TOTAL_FORMS" value="1" id="id_items-TOTAL_FORMS"><input type="hidden" name="items-INITIAL_FORMS" value="0" id="id_items-INITIAL_FORMS"><input type="hidden" name="items-MIN_NUM_FORMS" value="0" id="id_items-MIN_NUM_FORMS"><input type="hidden" name="items-MAX_NUM_FORMS" value="1000" id="id_items-MAX_NUM_FORMS">
+  
+    <div class="border p-3 mb-2 rounded bg-light">
+      
+      <p>
+    <label for="id_items-0-room">Room:</label>
+    <select name="items-0-room" id="id_items-0-room">
+  <option value="">---------</option>
+
+  <option value="1">Room GH01 (Single)</option>
+
+  <option value="2">Room GH02 (Double)</option>
+
+  <option value="3">Room GH03 (Single)</option>
+
+  <option value="4">Room 501 (Single)</option>
+
+  <option value="5">Room 502 (Single)</option>
+
+  <option value="6">Room 503 (Single)</option>
+
+  <option value="7">Room 900 (Single)</option>
+
+  <option value="8">Room 601 (Single)</option>
+
+  <option value="9">Room 603 (Single)</option>
+
+  <option value="10">Room 604 (Single)</option>
+
+  <option value="11" selected>Room 987 (Single)</option>
+
+</select>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_items-0-description">Description:</label>
+    <textarea name="items-0-description" cols="40" rows="10" id="id_items-0-description">
+Room charge</textarea>
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_items-0-quantity">Quantity:</label>
+    <input type="number" name="items-0-quantity" value="1" min="0" id="id_items-0-quantity">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_items-0-unit_price">Unit price:</label>
+    <input type="number" name="items-0-unit_price" value="600" step="0.01" id="id_items-0-unit_price">
+    
+    
+  </p>
+
+  
+  <p>
+    <label for="id_items-0-DELETE">Delete:</label>
+    <input type="checkbox" name="items-0-DELETE" id="id_items-0-DELETE">
+    
+    
+      <input type="hidden" name="items-0-id" id="id_items-0-id"><input type="hidden" name="items-0-invoice" id="id_items-0-invoice">
+    
+  </p>
+    </div>
+  
+
+  <h5 class="mt-3">Guest Members</h5>
+  
+    <div class="alert alert-danger"><ul class="errorlist nonform"><li>ManagementForm data is missing or has been tampered with. Missing fields: members-TOTAL_FORMS, members-INITIAL_FORMS. You may need to file a bug report if the issue persists.</li></ul></div>
+  
+  <ul class="errorlist nonfield"><li>(Hidden field TOTAL_FORMS) This field is required.</li><li>(Hidden field INITIAL_FORMS) This field is required.</li></ul>
+
+  <div><input type="hidden" name="members-TOTAL_FORMS" id="id_members-TOTAL_FORMS"><input type="hidden" name="members-INITIAL_FORMS" id="id_members-INITIAL_FORMS"><input type="hidden" name="members-MIN_NUM_FORMS" id="id_members-MIN_NUM_FORMS"><input type="hidden" name="members-MAX_NUM_FORMS" id="id_members-MAX_NUM_FORMS"></div>
+  
+
+  <button class="btn btn-success">Save Invoice</button>
+</form>
+
+</div>
+
+<footer class="text-center py-3 mt-4 border-top">©  Billing & Inventory Management System</footer>
+
+<!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

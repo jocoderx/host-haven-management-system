@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block title %}Service Request - Guest{% endblock %}
+{% block content %}
+<h4>Submit a Service Request</h4>
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+<form method="post" action="{% url 'public_food_order' %}">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Room number</label>
+    <input type="text" name="room_no" class="form-control" required>
+  </div>
+
+  <div class="mb-3 row">
+    <div class="col-md-6">
+      {{ form.guest_name.label_tag }}
+      {{ form.guest_name }}
+    </div>
+    <div class="col-md-6">
+      {{ form.guest_contact.label_tag }}
+      {{ form.guest_contact }}
+    </div>
+  </div>
+
+  <div class="mb-3">
+    {{ form.description.label_tag }}
+    {{ form.description }}
+  </div>
+
+  <div class="mt-4">
+    <button class="btn btn-primary" type="submit">Submit Request</button>
+  </div>
+</form>
+{% endblock %}

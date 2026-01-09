@@ -7,7 +7,7 @@ It provides a seamless workflow for managing rooms, customers, payments, and rea
 
 - 🔐 User Authentication — Secure access for admin and staff  
 - 👥 Customer Management — Add, update, and track customer details  
-- �️ Room Management — Manage rooms, occupancy, and pricing  
+- 🛏️ Room Management — Manage rooms, availability, and pricing  
 - 🧾 Invoice System — Create, view, and print invoices in PDF format  
 - 💰 Payments Module — Record and track cash, UPI, card, or bank payments  
 - 📊 Analytics Dashboard — Visualize bookings, revenue, and room trends  

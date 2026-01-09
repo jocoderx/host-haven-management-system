@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% block title %}Order Food{% endblock %}
+{% block content %}
+<h4>Order Food for Invoice #{{ invoice.invoice_number }}</h4>
+<form method="post">
+  {% csrf_token %}
+  <div class="card mb-3">
+    <div class="card-body">
+      {{ form.as_p }}
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">Items</h5>
+      {{ formset.management_form }}
+      <div class="row">
+        {% for f in formset.forms %}
+          <div class="col-md-6 mb-2">
+            <div class="input-group">
+              {{ f.food }}
+              {{ f.quantity }}
+              {% if f.DELETE %}{{ f.DELETE }}{% endif %}
+            </div>
+            {% for error in f.non_field_errors %}
+              <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <small class="text-muted">Add more items as needed.</small>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" type="submit">Place Order</button>
+  <a href="{% url 'invoice_detail' invoice.id %}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}

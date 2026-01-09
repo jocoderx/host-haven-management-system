@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% block title %}Service Request{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h4>Service Request</h4>
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    <form method="post">
+      {% csrf_token %}
+      {% if token %}
+        <p><strong>Room:</strong> {{ token.room_no or (token.invoice.room_no if token.invoice else 'N/A') }}</p>
+      {% endif %}
+      <div class="mb-3">
+        {{ form.guest_name.label_tag }}
+        {{ form.guest_name }}
+      </div>
+      <div class="mb-3">
+        {{ form.guest_contact.label_tag }}
+        {{ form.guest_contact }}
+      </div>
+      <div class="mb-3">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+      </div>
+      <button class="btn btn-primary" type="submit">Submit Request</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

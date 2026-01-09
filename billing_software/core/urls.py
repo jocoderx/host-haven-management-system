@@ -3,7 +3,9 @@ from . import views
 
 urlpatterns = [
     # Dashboard
-    path('', views.home, name='home'),
+    # Public landing as home
+    path('', views.landing, name='home'),
+    path('dashboard/', views.home, name='dashboard'),
 
     # Customers
     path('customers/', views.customer_list, name='customer_list'),
@@ -27,4 +29,22 @@ urlpatterns = [
 
     path('invoices/download/<int:pk>/', views.download_invoice_pdf, name='download_invoice_pdf'),
 
+    # Food / orders
+    path('food/menu/', views.food_menu, name='food_menu'),
+    path('food/order/add/<int:invoice_id>/', views.food_order_add, name='food_order_add'),
+    path('food/orders/<int:invoice_id>/', views.food_orders_for_invoice, name='food_orders_for_invoice'),
+    path('food/orders/pending/', views.food_orders_pending, name='food_orders_pending'),
+    path('guest/order/', views.public_food_order, name='public_food_order'),
+    path('guest/order/menu/', views.public_food_order_menu, name='public_food_order_menu'),
+    path('guest/order/thanks/<int:order_id>/', views.public_order_thanks, name='public_order_thanks'),
+    # Guest ordering QR
+    path('guest/order/qr/', views.guest_order_qr, name='guest_order_qr'),
+
+    # Service request / QR token
+    path('service/token/create/<int:invoice_id>/', views.create_service_token, name='create_service_token'),
+    path('service/token/<uuid:token>/', views.service_token_detail, name='service_token_detail'),
+    path('service/request/<uuid:token>/', views.service_request_via_token, name='service_request_via_token'),
+    path('service/thanks/<int:request_id>/', views.service_request_thanks, name='service_request_thanks'),
+    path('service/requests/', views.service_requests_list, name='service_requests_list'),
+    path('notifications/mark-read/<int:pk>/', views.mark_notification_read, name='mark_notification_read'),
 ]

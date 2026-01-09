@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+{% block title %}Pending Food Orders{% endblock %}
+{% block content %}
+<h4>Pending Food Orders</h4>
+<div class="list-group mt-3">
+  {% for o in orders %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <strong>#{{ o.id }}</strong> for Invoice <a href="{% url 'invoice_detail' o.invoice.id %}">#{{ o.invoice.invoice_number }}</a>
+        <div class="small text-muted">Ordered: {{ o.ordered_at|date:"Y-m-d H:i" }} • ₹{{ o.total_amount }}</div>
+        <div class="small mt-1">{% for it in o.items.all %} {{ it.food.name }} x {{ it.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'invoice_detail' o.invoice.id %}" class="btn btn-sm btn-outline-secondary">View Invoice</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="p-3 text-muted">No pending orders.</div>
+  {% endfor %}
+</div>
+{% endblock %}

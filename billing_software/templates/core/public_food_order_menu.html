@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Order from Menu{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title">Order from Menu</h4>
+          {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+          {% if food %}
+            <p><strong>{{ food.name }}</strong> — ₹{{ food.price }}</p>
+          {% else %}
+            <p class="text-muted">Select an item to order from the menu.</p>
+          {% endif %}
+
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="food_id" value="{{ food.id }}">
+            <div class="mb-3">
+              <label class="form-label">Room number</label>
+              <input name="room_no" class="form-control" placeholder="e.g., 101" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Quantity</label>
+              <input name="quantity" class="form-control" type="number" value="1" min="1">
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary">Place Order</button>
+              <a href="{% url 'food_menu' %}{% if guest_mode %}?guest=1{% endif %}" class="btn btn-outline-secondary">Back to menu</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -16,7 +16,8 @@ class RoomForm(forms.ModelForm):
 class InvoiceForm(forms.ModelForm):
     class Meta:
         model = Invoice
-        fields = ['customer', 'invoice_number', 'room_no', 'total_members', 'check_in_time', 'check_out_time']
+        # Invoice number is auto-generated server-side; do not show it on creation form
+        fields = ['customer', 'room_no', 'total_members', 'check_in_time', 'check_out_time']
 
 InvoiceItemFormSet = inlineformset_factory(
     Invoice, InvoiceItem,
@@ -31,3 +32,30 @@ GuestMemberFormSet = inlineformset_factory(
     fields=('full_name', 'address', 'aadhaar_no', 'contact_number', 'aadhaar_copy', 'signature_checkin', 'signature_checkout'),
     extra=1, can_delete=True
 )
+
+
+# Food ordering forms
+from .models import FoodOrder, FoodOrderItem, FoodItem
+class FoodOrderForm(forms.ModelForm):
+    class Meta:
+        model = FoodOrder
+        fields = ['guest', 'note']
+
+FoodOrderItemFormSet = inlineformset_factory(
+    FoodOrder,
+    FoodOrderItem,
+    fields=('food', 'quantity'),
+    extra=1, can_delete=True
+)
+
+
+# Service request form (public)
+from .models import ServiceRequest
+
+class ServiceRequestForm(forms.ModelForm):
+    class Meta:
+        model = ServiceRequest
+        fields = ['guest_name', 'guest_contact', 'description']
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 4}),
+        }
